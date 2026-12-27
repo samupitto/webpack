@@ -1,5 +1,87 @@
 # webpack
 
+## 5.114.5
+
+### Patch Changes
+
+- Give used exports one-character names before two-character ones when mangling. (by [@alexander-akait](https://github.com/alexander-akait) in [#24516](https://github.com/webpack/webpack/pull/24516))
+
+- Drop imports made unreachable by inlined constants on the left of `&&` or `||`. (by [@hai-x](https://github.com/hai-x) in [#24533](https://github.com/webpack/webpack/pull/24533))
+
+- Support accessors and methods of any key as `DefinePlugin` values. (by [@alexander-akait](https://github.com/alexander-akait) in [#24539](https://github.com/webpack/webpack/pull/24539))
+
+- Keep `DefinePlugin` numbers, regular expressions and functions valid anywhere. (by [@alexander-akait](https://github.com/alexander-akait) in [#24521](https://github.com/webpack/webpack/pull/24521))
+
+- Emit the runtime when an entry point depends on a stylesheet entry point. (by [@alexander-akait](https://github.com/alexander-akait) in [#24560](https://github.com/webpack/webpack/pull/24560))
+
+- Keep global entries out of page-only HTML entries. (by [@alexander-akait](https://github.com/alexander-akait) in [#24537](https://github.com/webpack/webpack/pull/24537))
+
+- Keep the logger free of Node.js built-ins and other webpack modules. (by [@alexander-akait](https://github.com/alexander-akait) in [#24559](https://github.com/webpack/webpack/pull/24559))
+
+- Keep what a function sets when its only call prints it in place. (by [@alexander-akait](https://github.com/alexander-akait) in [#24535](https://github.com/webpack/webpack/pull/24535))
+
+- Preserve call effects and complete JavaScript folds in the first minifying pass. (by [@alexander-akait](https://github.com/alexander-akait) in [#24534](https://github.com/webpack/webpack/pull/24534))
+
+- Fix lost calls, wrong `this`, early `let` reads, dead code's `var`s, iterated arguments and invalid minified JavaScript. (by [@alexander-akait](https://github.com/alexander-akait) in [#24509](https://github.com/webpack/webpack/pull/24509))
+
+- Keep required parentheses when printing private field access in JavaScript. (by [@Pcmhacker-piro](https://github.com/Pcmhacker-piro) in [#24573](https://github.com/webpack/webpack/pull/24573))
+
+- Report conflicting `export *` names only when imported, self re-exports included. (by [@alexander-akait](https://github.com/alexander-akait) in [#24555](https://github.com/webpack/webpack/pull/24555))
+
+- Keep a newer watching active when an older one is closed again. (by [@alexander-akait](https://github.com/alexander-akait) in [#24543](https://github.com/webpack/webpack/pull/24543))
+
+- Fix analyzable ESM output where `__webpack_public_path__` reads a `const`. (by [@alexander-akait](https://github.com/alexander-akait) in [#24515](https://github.com/webpack/webpack/pull/24515))
+
+- Keep the markup export of an HTML page's library name in either name order. (by [@alexander-akait](https://github.com/alexander-akait) in [#24538](https://github.com/webpack/webpack/pull/24538))
+
+- Tree-shake namespaces destructured from a dynamic `import()`. (by [@hai-x](https://github.com/hai-x) in [#24532](https://github.com/webpack/webpack/pull/24532))
+
+- Fix module libraries with workers, self-imports or missing re-exported names. (by [@Godzy-Me](https://github.com/Godzy-Me) in [#24587](https://github.com/webpack/webpack/pull/24587))
+
+- Fix wrong live export values in module libraries that share a runtime chunk. (by [@Godzy-Me](https://github.com/Godzy-Me) in [#24588](https://github.com/webpack/webpack/pull/24588))
+
+- Store emitted asset content once in the filesystem cache instead of twice. (by [@alexander-akait](https://github.com/alexander-akait) in [#24523](https://github.com/webpack/webpack/pull/24523))
+
+- Fix POSIX character classes such as `[[:digit:]]` in globs to match Node.js. (by [@alexander-akait](https://github.com/alexander-akait) in [#24530](https://github.com/webpack/webpack/pull/24530))
+
+- Fix JavaScript output, improve compression and skip redundant minifier checks. (by [@alexander-akait](https://github.com/alexander-akait) in [#24524](https://github.com/webpack/webpack/pull/24524))
+
+- Skip a second file system read when snapshotting paths resolving found missing. (by [@bjohansebas](https://github.com/bjohansebas) in [#24584](https://github.com/webpack/webpack/pull/24584))
+
+- Reverse `to top`/`0deg` linear gradients after dropping a trailing `100%`. (by [@ShakilUrRehman21](https://github.com/ShakilUrRehman21) in [#24548](https://github.com/webpack/webpack/pull/24548))
+
+- Inline single-use helpers of acyclic modules into the functions calling them. (by [@alexander-akait](https://github.com/alexander-akait) in [#24541](https://github.com/webpack/webpack/pull/24541))
+
+- Match shared prereleases in ranges like `>=2.0.0-rc.1 <3` as npm does. (by [@Godzy-Me](https://github.com/Godzy-Me) in [#24531](https://github.com/webpack/webpack/pull/24531))
+
+- Keep everything a rest element or unknown key can read in `import().then()` and chained patterns. (by [@alexander-akait](https://github.com/alexander-akait) in [#24550](https://github.com/webpack/webpack/pull/24550))
+
+- Call CommonJS exports that ignore `this` without the `(0, …)` wrapper. (by [@alexander-akait](https://github.com/alexander-akait) in [#24552](https://github.com/webpack/webpack/pull/24552))
+
+- Fix builds importing a name a side-effect-free module does not export. (by [@Godzy-Me](https://github.com/Godzy-Me) in [#24585](https://github.com/webpack/webpack/pull/24585))
+
+- Inline small helpers called more than once into each of their calls. (by [@alexander-akait](https://github.com/alexander-akait) in [#24569](https://github.com/webpack/webpack/pull/24569))
+
+- Drop redundant empty HTML blocks, keeping one between inline content. (by [@alexander-akait](https://github.com/alexander-akait) in [#24598](https://github.com/webpack/webpack/pull/24598))
+
+- Keep constructors, throws, names and legal comments in minified JavaScript. (by [@alexander-akait](https://github.com/alexander-akait) in [#24565](https://github.com/webpack/webpack/pull/24565))
+
+- Pick quotes and guards that gzip smaller when minifying JavaScript. (by [@alexander-akait](https://github.com/alexander-akait) in [#24556](https://github.com/webpack/webpack/pull/24556))
+
+- Create the magic comment context only when a comment needs evaluating. (by [@alexander-akait](https://github.com/alexander-akait) in [#24529](https://github.com/webpack/webpack/pull/24529))
+
+- Fix CSS, HTML and Markdown output for invalid nesting, malformed input and templated tags. (by [@alexander-akait](https://github.com/alexander-akait) in [#24522](https://github.com/webpack/webpack/pull/24522))
+
+- Speed up watch rebuilds and hot updates by reusing unchanged modules and chunks. (by [@alexander-akait](https://github.com/alexander-akait) in [#24517](https://github.com/webpack/webpack/pull/24517))
+
+- Speed up HTML plugins that skip children in deeply nested markup. (by [@alexander-akait](https://github.com/alexander-akait) in [#24566](https://github.com/webpack/webpack/pull/24566))
+
+- Speed up production builds of projects with large import cycles. (by [@Godzy-Me](https://github.com/Godzy-Me) in [#24536](https://github.com/webpack/webpack/pull/24536))
+
+- Keep the write of a lowered optional chain that `typeof` reads when minifying. (by [@alexander-akait](https://github.com/alexander-akait) in [#24595](https://github.com/webpack/webpack/pull/24595))
+
+- Run a module with side effects when a barrel re-exports its inlined export. (by [@alexander-akait](https://github.com/alexander-akait) in [#24596](https://github.com/webpack/webpack/pull/24596))
+
 ## 5.114.4
 
 ### Patch Changes
